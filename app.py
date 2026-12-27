@@ -56,7 +56,30 @@ def generate(prompt):
         st.error(f"تعذر الإنشاء: {type(e).__name__}")
         return None
 
+import base64
 
+FENNEC = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<path d="M70 95 L15 10 L100 65 Z M130 95 L185 10 L100 65 Z" fill="#e9b872"/>
+<path d="M68 80 L35 30 L90 65 Z M132 80 L165 30 L110 65 Z" fill="#f4a6a0"/>
+<ellipse cx="100" cy="120" rx="58" ry="52" fill="#f2c98a"/>
+<path d="M55 130 Q100 200 145 130 Q100 150 55 130 Z" fill="#fff4e0"/>
+<circle cx="78" cy="112" r="8" fill="#222"/>
+<circle cx="122" cy="112" r="8" fill="#222"/>
+<ellipse cx="100" cy="142" rx="9" ry="7" fill="#222"/>
+</svg>"""
+src = base64.b64encode(FENNEC.encode()).decode()
+
+st.markdown(f"""<style>
+.stApp {{background: linear-gradient(160deg,#1b1035,#4a1d4f,#b4532a); color:white;}}
+h1, p, label, input {{text-align:center !important;}}
+[data-testid="stWidgetLabel"] {{justify-content:center;}}
+.stButton, .stDownloadButton {{display:flex; justify-content:center;}}
+.stButton button {{background:#f0a030; color:#1b1035; border-radius:30px;}}
+.fennec {{display:block; margin:auto; width:130px; animation:spin 6s linear infinite;}}
+@keyframes spin {{to {{transform:rotate(360deg);}}}}
+</style>
+<img class="fennec" src="data:image/svg+xml;base64,{src}">""",
+            unsafe_allow_html=True)
 password = st.text_input("كلمة المرور", type="password")
 if not hmac.compare_digest(password.encode(),
                            st.secrets["APP_PASSWORD"].encode()):
